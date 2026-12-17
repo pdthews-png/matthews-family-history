@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Everyone · The Matthews Family History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">The Matthews Family History</a><nav><a href="../index.html">Home</a><a href="../history/index.html">Illustrated history</a><a href="../stories/index.html">Stories</a><a href="../people/index.html">Everyone</a><a href="../records/index.html">Photos &amp; records</a><a href="../download/index.html">Download</a></nav></div></header>
+<main>
+<h1>Everyone in the tree</h1>
+<p class="mute">553 people. Search by name, place or year. Direct ancestors of Paul are marked ★.</p>
+<input class="search" id="q" type="search" placeholder="Try “Redaway”, “Torquay” or “1815”" autofocus>
+<div class="filters"><label><input type="checkbox" id="direct"> Direct ancestors only</label>
+<label>Line <select id="line"><option value="">All lines</option><option value="a">Matthews and Coombe</option><option value="b">Hudson and Bearne</option><option value="c">Nelson and Sellers</option><option value="d">Kennedy and Thursnon</option></select></label>
+<label><input type="checkbox" id="media"> With photos or records</label></div>
+<p class="small mute" id="count"></p><ul id="results"></ul>
+<script>
+const LC={"a": "#2c62b4", "b": "#b5462e", "c": "#14857c", "d": "#7d4290"};
+let P=[];fetch('people.json').then(r=>r.json()).then(j=>{P=j;go()});
+const q=document.getElementById('q'),R=document.getElementById('results'),C=document.getElementById('count');
+['q','direct','line','media'].forEach(i=>document.getElementById(i).addEventListener('input',go));
+function go(){const t=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),d=document.getElementById('direct').checked,
+l=document.getElementById('line').value,m=document.getElementById('media').checked;
+const f=P.filter(p=>(!d||p.d)&&(!l||p.l==l)&&(!m||p.m)&&t.every(w=>(p.n+' '+p.y+' '+p.pl).toLowerCase().includes(w)));
+C.textContent=f.length+' of '+P.length+' people';
+R.innerHTML=f.map(p=>`<li><a href="${p.id}.html">${esc(p.n)}</a>${p.d?' ★':''} <span class="mute small">${esc(p.y)}${p.pl?' · '+esc(p.pl):''}</span>${p.l?` <span style="display:inline-block;width:.6em;height:.6em;border-radius:50%;background:${LC[p.l]}"></span>`:''}</li>`).join('')}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+</script>
+</main>
+<footer>The Matthews Family History · compiled by Paul Matthews · people still living are shown by name only</footer>
+</body></html>

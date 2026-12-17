@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Matthews family history, illustrated</title>
+<meta name="claude:search" content="An illustrated family history page tracing four family lines across four centuries. Click any ancestor on a round fan chart to read who they were, follow ten illustrated stories with old newspaper clippings and records, scan a colour-coded timeline, and see where each line lived on a map of England, Wales and Ireland with a Devon close-up. Like a genealogy pedigree chart and family scrapbook in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16191d,#e9ebee);--mute:light-dark(#5b626b,#a3aab3);--line:light-dark(#e3e5e8,#2a2f36);--card:light-dark(#f4f5f7,#191d22);--band:#14181d;--a:#2c62b4;--b:#b5462e;--c:#14857c;--d:#7d4290;--unk:light-dark(#d9dce0,#3a3f46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:24px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--band);color:#eef0f3}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'i f' 'p f';grid-template-rows:auto 1fr;column-gap:28px;padding:40px 0 36px}.hero>div:first-child{grid-area:i}#fan{grid-area:f;align-self:center}#panel{grid-area:p;align-self:start}
+.hero p{color:#c9ced5;max-width:60ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+#fan{width:100%;aspect-ratio:1;display:block}
+#fan path{cursor:pointer;stroke:var(--band);stroke-width:1}
+#fan path:hover,#fan path:focus{filter:brightness(1.18);outline:none}
+#fan path.sel{stroke:#fff;stroke-width:2.5}
+#fan text{pointer-events:none;fill:#fff;font-family:Inter,sans-serif}
+#fan text.unk{fill:#8b929b}
+.panel{background:#1f252c;border-radius:10px;padding:18px 20px;margin-top:14px;min-height:170px}
+.panel h3{color:#fff;margin-bottom:2px}
+.panel .dates{color:#c9ced5;font-size:15px}
+.panel p{margin:.6em 0;color:#dfe3e8}
+.chip{display:inline-block;font-size:13px;border-radius:99px;padding:2px 10px;color:#fff;margin-right:6px}
+.prob{display:inline-block;font-size:12px;font-weight:600;border:1px solid #f0c9a8;color:#f0c9a8;border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;background:#fff;color:#14181d;text-decoration:none;margin:6px 8px 0 0}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #5a636e}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6fa8ff;outline-offset:2px}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;padding:14px 14px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
+nav.scroll a:hover{color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.lede{color:var(--mute);max-width:70ch;margin-top:0}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.story:nth-of-type(even) .pics{order:2}
+.story .num{font:700 15px Inter,sans-serif;color:var(--mute)}
+.story h3{font-size:clamp(26px,3vw,34px);margin-top:4px}
+.story .who{font-size:14px;color:var(--mute);margin-bottom:10px}
+.story p{margin:.7em 0;max-width:68ch}
+.pics{display:grid;gap:14px}
+figure{margin:0}
+figure button{all:unset;cursor:zoom-in;display:block;width:100%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+figure img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;background:#fff}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;border-radius:4px;padding:1px 8px;margin-right:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.filters button{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button[aria-pressed=false]{opacity:.45}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:66px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:52px 30px minmax(0,1fr);align-items:start;padding:7px 0}
+.tl .yr{font:700 16px Newsreader,Georgia,serif;text-align:right}
+.tl .dot{width:14px;height:14px;border-radius:50%;margin:5px 0 0 8px;border:2px solid var(--bg);position:relative}
+.tl .ev{font-size:15px}
+.tl .ev a{color:var(--mute);font-size:13px;margin-left:6px}
+.tl .cent{display:block;padding:18px 0 6px 84px;font:700 14px Inter,sans-serif;color:var(--mute)}
+.maps{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px;align-items:start}
+.mapbox{background:var(--card);border-radius:10px;padding:10px}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox h3{font-size:18px;margin:4px 6px 6px}
+.land{fill:light-dark(#e4e1d8,#2b3038);stroke:light-dark(#b9b4a6,#4a515b);stroke-width:.6}
+.pin{cursor:pointer;stroke:var(--bg);stroke-width:2}
+.pin.sel{stroke:var(--ink);stroke-width:3}
+.plab{font:600 11px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;pointer-events:none}
+#placeinfo{background:var(--bg);border-radius:8px;padding:14px 16px;margin-top:10px;min-height:96px}
+.abroad{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:22px}
+.abroad div{background:var(--card);border-radius:10px;padding:12px 14px;font-size:14px}
+.abroad b{display:block;font-family:Newsreader,Georgia,serif;font-size:18px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.books a{display:block;text-decoration:none;color:#fff;border-radius:10px;padding:20px;min-height:150px}
+.books b{display:block;font:700 22px/1.15 Newsreader,Georgia,serif;margin-bottom:8px}
+.books span{font-size:14px;opacity:.9}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,96vw)}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{max-width:100%;max-height:82vh;display:block;margin:auto;background:#fff;border-radius:6px}
+dialog p{color:#fff;text-align:center;font-size:14px}
+dialog .btn{display:flex;margin:10px auto 0}
+@media(max-width:860px){.hero{grid-template-areas:'i' 'f' 'p';grid-template-rows:auto}.hero,.story,.maps{grid-template-columns:minmax(0,1fr)}.story:nth-of-type(even) .pics{order:0}.hero{padding-top:28px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+<div>
+<h1>From Dartmoor yeomen to a Q-ship cook</h1>
+<p>Paul Matthews’s four grandparents’ lines, traced back as far as four hundred years: Torquay mariners and a Strand bootmaker, Leeds weavers and Devon masons, Scarborough fishermen and Yorkshire railwaymen, and Lancashire cotton families with an Irish root. Click anyone on the chart to see who they were.</p>
+<div class="legend" id="legend"></div>
+</div>
+<svg id="fan" role="group" aria-label="Fan chart of Paul’s direct ancestors, six generations"></svg>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#stories">Ten stories</a><a href="#timeline">Timeline</a><a href="#map">Where they lived</a><a href="#books">The four books</a></nav>
+
+<main>
+<section id="stories"><div class="wrap">
+<h2>Ten stories worth telling</h2>
+<p class="lede">The best stories from the four line books, each with the record or newspaper it comes from. Click a picture to see it full size. [P] marks a probable link rather than a proved one.</p>
+<div id="storylist"></div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+<h2>Four hundred years in forty moments</h2>
+<p class="lede">Every line on one timeline, from the first Redway at Belstone to the marriages of Paul’s grandparents. Turn a line off to follow one family.</p>
+<div class="filters" id="filters"></div>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<section id="map"><div class="wrap">
+<h2>Devon in the south, Yorkshire and Lancashire in the north</h2>
+<p class="lede">Dad’s father’s line is almost all Devon and London; the other three lines are northern until the Hudsons came to Torquay in 1921 and the Nelsons followed in 1967. Click a pin to see who lived there.</p>
+<div class="maps">
+<div class="mapbox"><h3>England, Wales and Ireland</h3><svg id="mapuk" viewBox="0 0 600 620" role="group" aria-label="Map of family places"></svg>
+<div id="placeinfo" aria-live="polite"><b>Pick a pin</b><br><span style="color:var(--mute)">The pins are coloured by line. The two close-ups name every place.</span></div></div>
+<div><div class="mapbox"><h3>Yorkshire and Lancashire close-up</h3><svg id="mapno" viewBox="0 0 600 420" role="group" aria-label="Map of northern family places"></svg></div>
+<div class="mapbox" style="margin-top:16px"><h3>South Devon close-up</h3><svg id="mapdv" viewBox="0 0 600 420" role="group" aria-label="Map of Devon family places"></svg></div></div>
+</div>
+<div class="abroad" id="abroad"></div>
+</div></section>
+
+<section id="books"><div class="wrap">
+<h2>Read the full line books</h2>
+<p class="lede">Each grandparent has a book with every fact, source and open question. The facts themselves sit on Ancestry, tree 213798908.</p>
+<div class="books" id="booklinks"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Built 17 Dec 2026 from the four line books and the tree. Key: [C] confirmed from an original record; [P] or PROBABLE, a strong inference or an index entry not yet proved. Living people are shown by name only. Clippings come from the British Newspaper Archive, The Times and other archives, saved during the research; street views are from Paul.</div></footer>
+
+<dialog id="dlg"><img id="dlgimg" alt=""><p id="dlgcap"></p><button class="btn" id="dlgclose">Close</button></dialog>
+
+<script>
+{
+const LINES={a:{n:"Matthews and Coombe",w:"Dad’s father’s side",c:"#2c62b4",book:"../stories/a.html"},b:{n:"Hudson and Bearne",w:"Dad’s mother’s side",c:"#b5462e",book:"../stories/b.html"},c:{n:"Nelson and Sellers",w:"Mum’s father’s side",c:"#14857c",book:"../stories/c.html"},d:{n:"Kennedy and Thursnon",w:"Mum’s mother’s side",c:"#7d4290",book:"../stories/d.html"}};
+// [ahnentafel, name, dates, text, probable?, story]
+const P=[
+[1,"Paul Matthews","Living","The person this history was built for.",0],
+[2,"David Matthews","Living","Paul’s father. He played cricket for the Torquay Corinthian Colts and football for Chelston and Babbacombe Rangers in the 1970s.",0],
+[3,"Julie Nelson","Living","Paul’s mother.",0],
+[4,"Kenneth Sydney Redaway Matthews","1924 New Zealand – 15 Dec 2007 Torquay","Born in New Zealand while his father served there; home to Torquay at Christmas 1924. A bricklayer, he bought 18 Church Lane with Marjorie, and was a South Devon veterans’ table-tennis champion in 1969.",0,"s4"],
+[5,"Marjorie Joyce Hudson","27 Apr 1924 Torre – 11 Apr 2011 Torquay","Born at 21 Church Lane, Torre, the eldest of Ben Hudson’s daughters. Married Kenneth Matthews in 1949; six children.",0,"s6"],
+[6,"Kenneth Stephen Nelson","29 Oct 1923 Scarborough – 23 Jun 2010 Torquay","Born at 7 Princess Street, Scarborough. A confectioner’s labourer in York in 1939, probably at Rowntree’s. Married Joan Kennedy in 1955, lived near Oldham, and moved the family to Torquay by 1967.",0,"s7"],
+[7,"Joan Kennedy","1 Mar 1932 Oldham – 1988 Torbay","Grew up at 99 Turf Lane, Chadderton. Married Kenneth Nelson at Middleton in 1955. Birthplace probable.",0,"s10"],
+[8,"Alfred Matthews, DSM","10 May 1894 Plymouth – 6 Feb 1955 Torquay","Royal Navy cook. Won the Distinguished Service Medal in the Q-ship HMS Prize in 1917, then served in New Zealand 1920-24. A chef in Torquay in 1939.",0,"s4"],
+[9,"Mabel Audrey Coombe","19 Dec 1900 Torquay – 12 Jun 1943 Torquay","Fourth of nine Coombe children from Ellacombe. Sailed alone to New Zealand in 1923 to marry Alfred in Auckland. Died at 42 after a short illness.",0,"s4"],
+[10,"Ben Hudson","6 Jul 1894 Leeds – 19 Aug 1958 Torre","Shop fitter who came to Torquay with his father in 1921. Seven daughters, 20 Church Lane, the Sea Anglers and Torquay United.",0,"s6"],
+[11,"Harriett Elizabeth Bearne","Oct 1901 Littlehempston – Mar 2000 Torbay","Lost her mother at 2. Married Ben Hudson in 1921 and brought up seven daughters. Flew to New York in 1959 to visit her GI-bride daughter. Died aged 98.",0,"s6"],
+[12,"Walter Pitts Nelson","9 Dec 1894 Milford Junction – 19 Apr 1951 York","Green Howards, wounded on the Somme in 1916, commissioned from the ranks in 1919. Afterwards an LNER permanent-way man in York.",0,"s7"],
+[13,"Sylvia Sellers","4 Aug 1897 Scarborough – late 1975 York","Lost her mother at 16 months. A cafeteria assistant at Rowntree’s in 1921; married Walter that September.",0,"s8"],
+[14,"William Kennedy","2 Oct 1902 Heywood – 1966 Middleton district","Born outside marriage, very probably; went by William Williams as a boy. Cotton spinner, then a capstan lathe hand on wartime aircraft work. Divorced from Doris after 1939.",0,"s10"],
+[15,"Doris Thursnon","19 Oct 1901 Failsworth – Mar 1999 Torbay","Seventh of eleven children; worked in a cotton card room. Her 1939 Register entry was later amended to divorced. Lived to 97.",0,"s10"],
+[16,"Sydney Herbert Matthews","29 Oct 1861 Torquay – Sep 1950 Torquay","Apprenticed at 14 on the full-rigged ship Bride, which took him to India and Ceylon in 1876-78. Became a carpenter in Chelsea, Plymouth and Torquay.",0],
+[17,"Harriett Elizabeth “Tytes”","about 1866 Norfolk – 1898 Plymouth","Married Sydney in Chelsea in 1890 and died at 32. Probably a Tite of Banham, Norfolk; a marriage certificate ordered from the GRO should name her father.",1],
+[18,"Frederick Henry Coombe","5 Sep 1866 Exeter – 26 Mar 1943 Torquay","Brewery cellarman and labourer. In 1915, nearly 49, he took two years off his age to join the Royal Engineers, and served in France. 5 ft 9 in, tattoos on his left arm.",0,"s5"],
+[19,"Sarah Elizabeth Tozer","2 Jun 1872 Torquay – Jun 1955 Kingskerswell","A plasterer’s daughter; nine children. Lost her eldest son Fred at sea in 1920.",0,"s5"],
+[20,"William Arthur Hudson","5 Sep 1872 Leeds – 18 Sep 1924 Torquay","Joiner and shop-fitting foreman who followed the work from Leeds to Woolwich, Sussex, Reading and Torquay.",0,"s6"],
+[21,"Ellen Brown","21 Mar 1874 Calton – 27 Jul 1960 Torquay","Daughter of a governess from Middleham. Eleven children, four of whom died young.",0,"s6"],
+[22,"Samuel Bearne","Apr 1866 Littlehempston – early 1934","Farm and general labourer all his life around Littlehempston; widowed in 1904 with nine children.",0,"s5"],
+[23,"Mary Ann Mitchelmore","about 1870 Marldon – 1904 Littlehempston","Grew up at the Church House Inn, Marldon. Her brother Edward drowned in the North Sea in 1888. Died weeks after her ninth child was born.",1,"s5"],
+[24,"Henry Stephen Nelson","1848 Sutton on the Forest – 9 May 1925 Ellerton","Forty years a platelayer and foreman platelayer at Monk Fryston, Milford Junction and Fairburn.",0,"s7"],
+[25,"Eliza Pitts","1851 Skipwith – 24 Jul 1906","Daughter of a North Duffield brick and tile maker.",0],
+[26,"Edwin Thompson Sellers","Jul 1867 Scarborough – 1 Dec 1942","Trawler skipper. His steam trawler Otter ran onto the Ravenscar rocks in 1903.",0,"s8"],
+[27,"Maria Shepherd Booth","Jul 1870 Wakefield – late 1898 Scarborough","A colliery steward’s youngest daughter; married at 18 and died at 29.",0,"s9"],
+[28,"John Kennedy","not identified","Named as William’s late father in 1925, but no marriage to Alice Ann has been found. The biggest gap in the tree.",0],
+[29,"Alice Ann Eddleton","1870? – 1959?","Said she was born at St Helens; no record of it exists. A servant at Abram in 1901, later Mrs Evan Williams and Mrs James Barton.",1,"s10"],
+[30,"James Thursnon","5 Oct 1862 Newton Heath – Sep 1925 Failsworth","Painter and window cleaner, baptised a Catholic. Militia papers in 1882: 5 ft 3¼ in, grey eyes, light hair. His son John was killed in 1915.",0,"s10"],
+[31,"Jane Ann Howarth","9 Mar 1868 Newton – 21 Sep 1942 Failsworth","Eleven children over 23 years; lost a baby in 1912 and a son at Festubert in 1915.",0,"s10"],
+[32,"Thomas Redaway Matthews","10 Oct 1815 Tormoham – Mar 1906 Chelston","Master mariner and ship owner who built Torquay’s Assembly Rooms, where Dickens read in 1869, and then lost nearly everything.",0,"s3"],
+[33,"Amelia Anne Simmons","12 Mar 1832 Covent Garden – Oct 1902 Chelston","Orphaned at 6; Thomas’s first cousin, both grandchildren of the Strand bootmaker. Nine children.",0,"s2"],
+[34,"Tite of Banham?","certificate awaited","Probably Thomas Tite (1834-1925), a Banham farm labourer. Not on the tree until the marriage certificate confirms it.",1],
+[35,"Eliza Houchen?","certificate awaited","Probably Thomas Tite’s wife, mother of thirteen. Not on the tree yet.",1],
+[36,"John Coombe","about 1840 Exeter – 14 Apr 1898 Torquay","Son of an Exeter baker; a porter in Torquay from about 1870. Left £22.",0],
+[37,"Sarah Cook Peters","1845 Exeter – 1912?","Daughter of a lath render from Battle in Sussex.",0],
+[38,"Samuel Tozer","1837 Paignton – 1908 Torquay","Farm labourer at 13, then a plasterer for forty years.",0],
+[39,"Sarah Elizabeth Cloke","14 May 1838 Tor – 7 May 1903 Torquay","A mason’s daughter and a laundress.",0],
+[40,"John William Hudson","about 1843 Huddersfield – Jul 1875 Leeds","Orphaned in his teens; a foreman sawyer who died at 32 at 42 Springclose Street, leaving two small sons.",0,"s6"],
+[41,"Mary Ann Bransby","1845 Leeds – 18 Apr 1924 Leeds","A power-loom linen weaver at 16, widowed at 30 with two boys.",0],
+[42,"John Brown","died by about 1881","Married Charlotte Nicholson in 1871. Which John Brown is not yet known.",0],
+[43,"Charlotte Nicholson","1844 Middleham –","A governess at 17; widowed within ten years of marriage.",0],
+[44,"Andrew Bearne","1844 Highweek – 1917 Ipplepen","A carter at 16, later a railway labourer.",0],
+[45,"Harriett Holmes","1846 Littlehempston –","Youngest child of a Littlehempston labourer.",0],
+[46,"John Mitchelmore","about 1838 – 1882?","Kept the Church House Inn at Marldon in 1881.",1,"s5"],
+[47,"Susanna Mitchelmore","","Later Mrs Richard Wills of Marldon. Maiden name not yet found.",1],
+[48,"Stephen Nelson","1814 Easingwold – 1895 York?","Brick and tile maker and drainer at Huby; a pauper at 77.",0],
+[49,"Betty Scott","1819 Sutton on the Forest – 1893","Ten children.",0],
+[50,"William Pitts","1817 Eastrington – 1880","Brick and tile maker of North Duffield.",0],
+[51,"Elizabeth Ross","1815 Bubwith – 1875","A Bubwith maidservant from a family that knew early death.",0],
+[52,"James Harrison Sellers","1822 Scarborough – 11 May 1887 Flixton","From a fish carrier’s son to owner of nearly half a Scarborough fleet. Left £9,859.",0,"s8"],
+[53,"Ellen Thompson","1 Aug 1833 Grimsby – 4 Feb 1898 Hunmanby","Born two months after her father’s burial; a dressmaker. Ran the fish carting as a widow.",0,"s8"],
+[54,"Reuben Booth","12 May 1833 Hunslet – 31 Dec 1915 Nottingham","Underground steward, publican, and an emigrant who came back.",0,"s9"],
+[55,"Martha Shepherd Crossland","8 Sep 1834 Wakefield – 1906","From a family of Wakefield gardeners.",0,"s9"],
+[56,"",""," ",0],[57,"",""," ",0],[58,"Eddleton?","","Alice Ann’s parents are unknown. One lead: Mary Eddleston of Eccleston, St Helens.",0],[59,"",""," ",0],
+[60,"Patrick Thursnon","about 1840 Ireland – 1870s","A carter at Newton Heath; probably from Roscommon and Kilteevan parish [P]. Died between 1872 and 1881.",0,"s10"],
+[61,"Mary O’Neil","about 1840 Milltown, Ireland –","A widow making matchboxes with her daughters in 1881.",0,"s10"],
+[62,"Jonathan Howarth","1824 Shaw – 1893 Oldham?","A cotton spinner all his life; at least ten children.",0],
+[63,"Jane Needham","1826 Rishworth? – 1885","Probably born over the Yorkshire border at Rishworth [P].",1],
+[64,"John Matthews","3 Apr 1782 Tormoham – 12 Apr 1861 Torquay","Master mariner and ship owner, a Torquay Improvement Commissioner. Married his second cousin Martha Redaway in London in 1811. Further back: John Matthews senior, a mariner lost at sea after 1802, and Catharine Stabb; then Mr John Matthews and Sarah Redaway of Dartmouth [P].",0,"s1"],
+[65,"Martha Redaway","10 Dec 1792 London – Dec 1844 Torquay","The Strand bootmaker’s daughter, who brought the name Redaway into the Matthews family. Further back: Thomas Matthews Redaway and Mary Richie; George Redaway the Crediton schoolmaster; then the Reddaways of Crediton and Belstone to the 1590s [P].",0,"s2"],
+[66,"James Brodie Simmons","1808 London – 1838 Covent Garden","Herbalist and seedsman in Covent Garden Market; died at about 30. Son of Richard Simmons, umbrella maker of 447 Strand.",0,"s2"],
+[67,"Amelia Redaway","1809 – 1836","The bootmaker’s youngest daughter; won Society of Arts silver medals for drawing. Died at 27.",0,"s2"],
+[68,"",""," ",0],[69,"",""," ",0],[70,"",""," ",0],[71,"",""," ",0],
+[72,"John Coombe senior","about 1812 – 7 Dec 1886 Exeter","Baker and confectioner of 106 Sidwell Street, Exeter.",0],
+[73,"Hannah Martin","about 1811 Ashburton – 1839 Exeter","Died at 28 soon after her son was born.",1],
+[74,"James Peters","about 1816 Battle, Sussex –","A lath render, splitting laths for plasterers.",1],
+[75,"Charlotte Cook","1814 Exeter? –","",1],
+[76,"John Tozer","– Marldon","A journeyman shoemaker at Marldon.",0],
+[77,"Abigail Binmore","Ipplepen","Parents unknown.",0],
+[78,"James Cloke","– Tormoham","A mason, probably from Wolborough [P].",0],
+[79,"Ann Gussell","","Daughter of a Kingskerswell sailor.",0],
+[80,"Joseph Hudson","1814 Armley? – 7 Mar 1856 Huddersfield","Hearth rug weaver, then a rug manufacturer in Half Moon Street, Huddersfield. Baptism probable.",1,"s6"],
+[81,"Mary Ann Fletcher","1812 Armley – Aug 1863","Daughter of a Leeds clothier [P].",1],
+[82,"Benjamin Bransby","1818 Osmotherley – 12 Mar 1880 Leeds","Yarn packer, then a draper. Further back: Bransbys of Catton and Topcliffe to 1750 [P].",0],
+[83,"Lydia Whitehead","1821 Leeds – 1849 Leeds","Died at about 28.",0],
+[84,"",""," ",0],[85,"",""," ",0],
+[86,"Thomas Nicholson","","A Yorkshire-born tailor.",0],
+[87,"Mary Ann Nicholson","Exeter","Born in Exeter: a Devon root on the Hudson side.",0],
+[88,"John Morris Bearne","1810 Highweek – Oct 1885","Tanner and turner; found dead in his chair at Mill Lane. Further back: Robert Bearne, mason, and Rebecca Randle [P].",0],
+[89,"Catharine Prowse","1803 Slapton – 1879","Her mother ended in the Halwell poor house [P].",1],
+[90,"John Holmes","1807 Staverton – 1884","A Littlehempston labourer with six children.",1],
+[91,"Margaret Holmes","1806 – 1883","A Holmes before marriage too; perhaps her husband’s cousin [P].",1],
+[92,"",""," ",0],[93,"",""," ",0],[94,"",""," ",0],[95,"",""," ",0],
+[96,"John Nelson","1784 Easingwold – Feb 1861","Tenant farmer of 19 acres at Throstle Nest, Huby. Further back: Stephen Nelson and Katherine Jeffrey; Thomas Nelson and Christiana Smith of Masham, 1745 [P].",0],
+[97,"Elizabeth Cundall","about 1785 Helperby – 1867","",1],
+[98,"Robert Scott","1788 – 1864","A labourer.",0],
+[99,"Anne Newis","1790 – 1825","",0],
+[100,"William Pitts","1785 – 1855","Of Newport and Gilberdyke [P].",1],
+[101,"Mary Robotham","","",1],
+[102,"John Ross","about 1788 Hull – 1828","Died at 40 leaving young children [P].",1],
+[103,"Frances Scott","1789 – 1856","",1],
+[104,"Thomas Seller","1786 Malton? – 12 Dec 1852 Scarborough","Carried fish on the Scarborough-Malton road until the railway came.",0,"s8"],
+[105,"Thomasin Harrison","1789 Scarborough? – 1865","",1],
+[106,"William Thompson","about 1793 – 1833 Grimsby","Probably a shoemaker [P].",1],
+[107,"Mary Brown","about 1795 – 1879 Scarborough","Kept a shoemaking business in Grimsby as a widow [P].",1],
+[108,"Reuben Booth","1803 Leeds? – 8 Sep 1861 Wakefield","A collier.",0,"s9"],
+[109,"Grace Hollings","1807 Leeds – 1867 Wakefield","From a Hunslet labouring family.",0],
+[110,"John Crossland","about 1808 Stanley – 1873?","A gardener all his life.",0],
+[111,"Grace Shepherd","1806 Wakefield? –","",0],
+[112,"",""," ",0],[113,"",""," ",0],[114,"",""," ",0],[115,"",""," ",0],[116,"",""," ",0],[117,"",""," ",0],[118,"",""," ",0],[119,"",""," ",0],
+[120,"Patrick Thursnon","Ireland","Father of Patrick, named at his 1861 marriage.",0],
+[121,"Catherine","Ireland","",0],
+[122,"John O’Neil","Ireland","",0],
+[123,"Mary O’Neil","Ireland","",0],
+[124,"Edmund Howarth","about 1797 Manchester –","A bread baker [P].",1],
+[125,"Mary Rothwell","","",1],
+[126,"James Needham","about 1782 – 1841 Oldham","",1],
+[127,"Sarah Needham","about 1786 –","",1]
+];
+const byA={};P.forEach(p=>byA[p[0]]=p);
+const lineOf=a=>{if(a<4)return null;let g=Math.floor(Math.log2(a));return "abcd"[(a>>(g-2))-4]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const STORIES=[
+{id:"s1",l:"a",y:"1768–1797",t:"The night the sea rose thirty feet",who:"The Matthews masters of Dartmouth",
+p:["Eighteenth-century Dartmouth lived on the Newfoundland cod trade. Every spring its brigs sailed west with salt and fishermen; every autumn they carried salt fish to Spain, Portugal and Italy. The papers put a Captain Matthews in that trade again and again.",
+"On 27 Oct 1775 the brig Patsey of Dartmouth, “John Matthews, Master”, reached Ilfracombe after a quick 19 days from St John’s. He brought the first news of the storm of 11 Sep: the sea rose “30 Feet perpendicular”, 700 boats were lost with everyone in them, and the dead were drawn ashore in nets. It was the Newfoundland hurricane of 1775, still counted among the deadliest Atlantic storms on record.",
+"Seven years earlier the Triton (Matthews) had been lost in a Newfoundland gale, and in 1786 The Times reported the brig Zebedee, Matthews, safe at Newfoundland from Dartmouth. Which John commanded which ship is not yet proved. The 1775 master was probably Mr John Matthews, who married Sarah Redaway at Townstall in 1754, or another Dartmouth John; the Zebedee fits his son, John senior, who married Catharine Stabb at Torquay in 1784. In 1802, “being in good health”, John senior made a will, went to sea and never came home."],
+img:[["patsey.jpg","Exeter Flying Post, 3 Nov 1775: the brig Patsey of Dartmouth, John Matthews master, brings news of the hurricane."],["zebedee.jpg","The Times, 27 Nov 1786: “At Newfoundland, Zebedee, Matthews, from Dartmouth.”"]]},
+{id:"s2",l:"a",y:"1766–1838",t:"The bootmaker of 437 Strand",who:"Thomas Matthews Redaway and the cousin marriages",
+p:["Thomas Matthews Redaway, son of a Crediton schoolmaster, was a working shoemaker off Drury Lane by 1789. By 1799 he had “Redaway’s boot and shoe warehouse” at 437 Strand, almost opposite Villiers Street, and by 1807 “T. Redaway and Co., ladies’ boot and shoe manufacturers”, with two houses on the Strand. He sat on Westminster coroners’ juries and voted for the radical Sir Francis Burdett.",
+"In 1812 he told the Old Bailey how a sailor had stolen a customer’s shoes: “My daughter found the prisoner again in about two days; he had the shoes on his feet.” Goods worth 5s could hang a man, so the jury valued the shoes at 4s 10d, and the sailor was whipped and let go. When the Crown bought his premises in 1828 to rebuild the West Strand, Thomas retired a gentleman to 20 Frith Street, Soho. His will left everything to his four daughters, “their husbands to have no control”.",
+"One daughter, Martha, married her second cousin John Matthews of Torquay at St Martin in the Fields in 1811. Another, Amelia, married James Brodie Simmons, the umbrella maker’s son from 447 Strand, and their daughter married John and Martha’s son Thomas. With a first-cousin wedding in 1786, that makes Paul a descendant of George Redaway and Rebecca Gregory of Sandford three times over."],
+img:[["strand.jpg","The Times, 2 Feb 1799: Redaway’s boot and shoe warehouse, No. 437 Strand."],["marr1811.jpg","St Martin in the Fields, 13 Oct 1811: John Matthews marries Martha Redaway by licence."]]},
+{id:"s3",l:"a",y:"1851–1906",t:"Dickens in the coal store",who:"Thomas Redaway Matthews, master mariner",
+p:["Thomas Redaway Matthews had his own schooner, the Bonita, launched for him in 1851 for the foreign trade; she carried oranges from the Azores. About 1862 he built a great room in Abbey Road, Torquay, “about 100ft. by 50ft.”, with his coal business underneath. More than 800 people watched “The Rivals” there in January 1863.",
+"On 27 Jan 1869 Charles Dickens read “Doctor Marigold” in Matthews’s Assembly Rooms. Dickens mocked the hall as part chapel, theatre, circus, riding school and cow-house; the pit was Matthews’s coal store and stable. The hall later became the Lyceum Theatre.",
+"Then the money drained away: liquidation in 1871, the Bonita sold, the wrecks of the Dispatch and the Florist, the theatre lease sold in 1879, a 10s fine for assaulting a patron, and a judge who called his excuse for unpaid rent on Waldon Hill House “quite the reverse, if not utterly incredible”. He ran Broadmead, a big boarding house beside Paignton station, until it was auctioned in 1898, and died at Rose Cottage, Chelston, in 1906, aged 90, with nothing to leave."],
+img:[["bonita.jpg","Devon and Exeter Gazette, 22 Nov 1851: the launch of the Bonita for Capt. T. R. Matthews."],["room800.jpg","Western Morning News, Jan 1863: more than 800 people in “Matthews’s large room, recently built in Abbey-road”."],["dickens.jpg","Torquay Times, 9 Sep 1904: a reader remembers Dickens at the Assembly Rooms."],["broadmead.jpg","Broadmead, Paignton, as the Broadmead Hotel on a 1906 postcard (from Paul)."]]},
+{id:"s4",l:"a",y:"1915–1924",t:"The cook’s DSM and a bride who sailed to New Zealand",who:"Alfred Matthews and Mabel Coombe",
+p:["Alfred Matthews joined the Royal Navy in April 1915, a baker of 5 ft 2 in with fair hair and grey eyes, and served as a cook. On 30 Apr 1917, as cook’s mate, he was in the Q-ship HMS Prize, a merchant schooner with hidden guns, when she fought the U-boat U-93. Her captain won the Victoria Cross and Alfred the Distinguished Service Medal. His service record lists him on “Idaho (Q21)”, the depot ship that carried Prize on its books, from March to June 1917.",
+"In 1920 he signed a three-year agreement with the new New Zealand Division and very probably sailed out in its flagship, HMS Chatham [P]. The 1922 Waitemata roll lists him as a cook aboard her. Ashore he was a “Buff” of the ship’s own lodge.",
+"On 19 Feb 1923 Mabel Coombe, 22, a domestic servant from Ellacombe, sailed alone, third class, to marry him. They married at St Mary’s Cathedral, Auckland, on 28 Apr 1923 and came home with their baby, Kenneth, at Christmas 1924."],
+img:[["prize.png","HMS Prize, the Q-ship in which Alfred won his DSM (painting)."],["adm.jpg","Alfred’s service record (ADM 188/1044/13136): “Idaho (Q21)”, 26 Mar to 19 Jun 1917."],["nzroll.jpg","Waitemata electoral roll, 1922: “Matthews, Alfred, H.M.S. ‘Chatham’ … cook, R.N.”"]]},
+{id:"s5",l:"b",l2:"a",y:"1888 and 1920",t:"Two young men lost at sea",who:"Edward Mitchelmore and Fred Coombe junior",
+p:["Edward Mitchelmore, brother of Mary Ann Mitchelmore, was a Marldon boy who went to sea from Brixham. On 10 Jul 1888, aged 21, he was ferrying fish in the small boat from the trawler True Love to a steam carrier off Terschelling, in the North Sea, when it was struck and sank. His sister married Samuel Bearne that autumn.",
+"Thirty-two years later the sea took Fred Coombe, Mabel Coombe’s eldest brother and Frederick and Sarah’s son. An able seaman, he served at the Admiralty’s experimental station at Shandon on the Gareloch, the Navy’s base for hydrophone and submarine-detection research. On the night of 17-18 Nov 1920 he and a shipmate missed the leave boat after a dance, took a small boat instead, and it capsized. A third man swam ashore. Neither body was found; both men are named on the Plymouth Naval Memorial. Two years on, his mother, brothers and sisters still placed verses in the Torquay Times."],
+img:[["mitchel.jpg","Western Times, 17 Jul 1888: loss of two hands from a Brixham trawler, Edward Mitchelmore among them."],["teviot.jpg","24 Nov 1920: “Drowned after dance”, two HMS Teviot men off Shandon."]]},
+{id:"s6",l:"b",y:"1836–1958",t:"The shop fitters who came to Torquay",who:"The Hudsons of Leeds",
+p:["The Hudsons were Leeds and Huddersfield people: Joseph Hudson made hearth rugs in Half Moon Street, Huddersfield, and his son John William, a foreman sawyer, died at 32 at Springclose Street in east Leeds, leaving two small boys.",
+"One of them, William Arthur, trained as a joiner and followed the shop-fitting work wherever it went: Woolwich, Plumstead, Polegate in Sussex, Reading. On census night 1921 he and his son Ben were lodging at 15 Cavern Road, Torquay, shop fitters for Elliott and Sons of Reading, “no fixed place of work”. That is how the family came to Devon. William Arthur died at Torbay Hospital in 1924, on the day a “SHOP FITTING work, B. Hudson” advert ran in the Torbay Express.",
+"Ben stayed. He married Harriett Bearne of Littlehempston and brought up seven daughters at 20 Church Lane, Torre. He belonged to the Sea Anglers, collected stamps and went to Torquay United. One daughter became a GI bride in America, and Harriett flew to New York to see her in 1959."],
+img:[["springclose.jpg","Spring Close Street, east Leeds, today (from Paul). John William Hudson died at No. 42 in 1875."]]},
+{id:"s7",l:"c",y:"1884–1951",t:"From the Somme to second lieutenant",who:"Walter Pitts Nelson and the railway Nelsons",
+p:["Walter Nelson was a 19-year-old gardener, 5 ft 9 in and 133 lb, when he enlisted in the Yorkshire Regiment (the Green Howards) at Richmond on 7 Sep 1914. With the 8th Battalion he was wounded on the Somme on 5 Oct 1916, a scalp wound and shock, and was back in the line within the month. He rose to sergeant in 1917, served in Italy, and in February 1919 was commissioned a temporary second lieutenant.",
+"He came home to the railway, like his father Henry, who spent forty years as a platelayer around Milford Junction. Henry’s brother Frank had been crushed to death in 1884 while shunting coal waggons at Glass Houghton Colliery. “Oh, Sam, I am bad,” he told the driver; he was dead on arrival at York.",
+"Walter married Sylvia Sellers at the Primitive Methodist chapel in Scarborough in 1921, worked as an LNER permanent-way man in York, and died there in 1951."],
+img:[["walterht.jpg","Walter’s 1914 medical history sheet, Yorkshire Regiment."]]},
+{id:"s8",l:"c",y:"1815–1932",t:"Half a Scarborough fleet",who:"James Harrison Sellers and his son Edwin",
+p:["James Sellers “rose from a very humble position”: his father carried fish on the Scarborough-Malton road until the railway came. James became a smack owner, fish merchant and farmer. By 1880 nearly half of a 40-boat box fleet was his, he ran steamers, imported Norwegian ice and farmed at Throxenby, and Lord Londesborough called him “my friend Mr Sellers”. He died in 1887 leaving £9,859, the richest ancestor on Mum’s side.",
+"The money did not stay. The family firm passed to a co-owner and was wound up about 1932. James’s son Edwin stayed a working skipper all his life. On 19 Sep 1903 Edwin’s steam trawler Otter ran onto the rocks at Ravenscar; the Board of Trade court at Hull found he had not checked his position after 1.30 a.m. and suspended his certificate for three months. He was back in command of the Otter by 1911."],
+img:[["boxfleet.jpg","Scarborough Mercury, 8 May 1880: the box fleet, “nearly half” owned by Mr Sellers."],["otter.jpg","Hull Evening News, 19 Oct 1903: the skipper’s certificate suspended for three months."]]},
+{id:"s9",l:"c",y:"1833–1915",t:"Pit, pub and America",who:"Reuben Booth of Wakefield",
+p:["Reuben Booth, a Hunslet collier’s son, worked his way up the Wakefield coalfield to underground steward. In April 1868 the miners gave him “a splendid gold watch-guard, as a mark of esteem and respect”.",
+"In 1870 he took the Three Tuns Inn on Northgate as well: a music saloon with lady pianists, inquests held in the house, and emigration tickets sold on Mondays. Then came the Empress of India, the Khedive Vaults music hall by Kirkgate station, and the Brass Tap in Scarborough. In November 1884 a Reuben Booth, 51, colliery man, landed alone at New York from the Cunard steamer Umbria [P].",
+"It did not work out. He was back in Scarborough by 1889, a labourer and then letting rooms in Princess Street. His son Reuben did better and became a mine boss in Pennsylvania. Reuben died at his daughter’s home in Nottingham in 1915, aged 82."],
+img:[["watch.jpg","Wakefield Free Press, 11 Apr 1868: the miners present Mr Reuben Booth with a gold watch-guard."]]},
+{id:"s10",l:"d",y:"1861–1999",t:"A missing father and a struck-out M",who:"William Kennedy, Doris Thursnon and the Irish Thursnons",
+p:["William Kennedy was born at Heywood in 1902 to Alice Ann Eddleton, a servant who said she was born at St Helens, though no record of her there has been found. No marriage to a John Kennedy has been found either, so William was very probably born outside marriage. In 1911 he was “William Williams”, aged 8, in his stepfather James Barton’s house at Bryn; by 1921 he was William Kennedy again.",
+"In 1925 he married Doris Thursnon at Bethel Methodist, Failsworth, naming his father as John Kennedy, deceased. On the 1939 Register Doris’s “M” is struck through and “D” for divorced written over it, while William’s stays “M”. When and why they parted is still unknown.",
+"Doris’s family were Irish Catholics. Her grandparents Patrick and Mary married at Failsworth in 1861, and in 1881 the widowed Mary and her daughters made matchboxes. Doris’s brother John was killed with the 7th Gordon Highlanders near Festubert in 1915. Doris lived to 97 and died in Torbay in 1999."],
+img:[["reg1939.jpg","1939 Register, 99 Turf Lane, Chadderton: William and Doris Kennedy."],["bryn.jpg","1911 census, 10 Alexandra Terrace, Bryn: “William Williams”, 8, born Heywood."],["festubert.jpg","Manchester Evening News, 25 Jun 1915: “Failsworth soldier killed”."]]}
+];
+
+const TL=[
+[1591,"a","The Redways first appear at Belstone, on the edge of Dartmoor"],
+[1610,"a","Henry Redway marries Alice Wickett at Belstone [P]"],
+[1641,"a","Oliver Redway marries Marie Smalridge at Crediton, on the eve of the Civil War [P]"],
+[1732,"a","Sandford’s overseers refuse relief to the widow Rebecca Redaway and are taken to court"],
+[1745,"c","Thomas Nelson marries Christiana Smith at Masham [P]"],
+[1751,"a","George Redaway, Crediton schoolmaster, marries Martha Traies"],
+[1754,"a","Mr John Matthews marries Sarah Redaway at Townstall, Dartmouth"],
+[1775,"a","The brig Patsey, John Matthews master, brings news of the Newfoundland hurricane","s1"],
+[1784,"a","John Matthews, mariner, marries Catharine Stabb at Tormoham"],
+[1784,"c","Stephen Nelson marries Katherine Jeffrey at Alne"],
+[1799,"a","Redaway’s boot and shoe warehouse opens at 437 Strand","s2"],
+[1811,"a","John Matthews marries his second cousin Martha Redaway in London","s2"],
+[1815,"c","Thomas Seller marries Thomasin Harrison at Scarborough"],
+[1836,"b","Joseph Hudson, hearth rug weaver, marries Mary Ann Fletcher at Leeds"],
+[1847,"d","Jonathan Howarth marries Jane Needham at Oldham"],
+[1851,"a","The schooner Bonita is launched for Captain T. R. Matthews","s3"],
+[1855,"c","James Sellers marries Ellen Thompson at Scarborough"],
+[1861,"d","Patrick Thursnon marries Mary O’Neil at Failsworth’s Catholic church"],
+[1868,"c","Wakefield miners give Reuben Booth a gold watch-guard","s9"],
+[1869,"a","Charles Dickens reads in Matthews’s Assembly Rooms, Torquay","s3"],
+[1871,"a","T. R. Matthews goes into liquidation"],
+[1876,"a","Sydney Matthews, 14, is apprenticed on the ship Bride, bound for India"],
+[1880,"c","James Sellers owns nearly half the Scarborough box fleet","s8"],
+[1884,"c","Frank Nelson is crushed shunting coal waggons; Reuben Booth lands at New York","s7"],
+[1888,"b","Edward Mitchelmore drowns off Terschelling","s5"],
+[1903,"c","Edwin Sellers’s trawler Otter strands at Ravenscar","s8"],
+[1915,"d","John Thursnon is killed near Festubert"],
+[1915,"a","Frederick Coombe, nearly 49, joins the Royal Engineers"],
+[1916,"c","Walter Nelson is wounded on the Somme","s7"],
+[1917,"a","Alfred Matthews wins the DSM in the Q-ship Prize","s4"],
+[1920,"a","Fred Coombe junior drowns at Shandon","s5"],
+[1921,"b","William Arthur and Ben Hudson arrive in Torquay as shop fitters","s6"],
+[1921,"c","Walter Nelson marries Sylvia Sellers"],
+[1923,"a","Mabel Coombe sails to New Zealand and marries Alfred in Auckland","s4"],
+[1925,"d","William Kennedy marries Doris Thursnon at Failsworth","s10"],
+[1939,"d","Doris’s 1939 Register entry is later amended to divorced","s10"],
+[1949,"a","Kenneth Matthews marries Marjorie Hudson"],
+[1955,"c","Kenneth Nelson marries Joan Kennedy"]
+];
+
+const ABROAD=[["Newfoundland","1768–1797","Dartmouth brigs under a Captain Matthews in the cod trade.","a"],["Trinidad","1802","William Redaway, the bootmaker’s brother, died there.","a"],["India and Ceylon","1876–1878","Sydney Matthews’s voyages in the ship Bride.","a"],["Auckland, New Zealand","1921–1924","Alfred in HMS Chatham; marriage 1923; Kenneth born 1924.","a"],["Terschelling, North Sea","1888","Where Edward Mitchelmore drowned.","b"],["New York and Pennsylvania","1884–1900","Reuben Booth’s American try, and his son’s mining career.","c"],["Festubert, France","1915","John Thursnon killed; named on the Le Touret Memorial.","d"]];
+
+/* ---------- legend + books ---------- */
+document.getElementById('legend').innerHTML=Object.values(LINES).map(L=>`<span><i class="sw" style="background:${L.c}"></i>${esc(L.n)}</span>`).join('')+`<span><i class="sw" style="background:transparent;border:1.5px dashed #f0c9a8"></i>Probable</span>`;
+document.getElementById('booklinks').innerHTML=Object.values(LINES).map(L=>`<a href="${L.book}" target="_blank" rel="noopener" style="background:${L.c}"><b>${esc(L.n)}</b><span>${esc(L.w)}. Open the line book.</span></a>`).join('');
+
+/* ---------- panel ---------- */
+const panel=document.getElementById('panel');
+function show(a){
+  const p=byA[a];if(!p)return;const l=lineOf(a);
+  const name=p[1]||"Not yet known";
+  const gen=Math.floor(Math.log2(a));
+  const rel=["Paul","Parent","Grandparent","Great-grandparent","2x great-grandparent","3x great-grandparent","4x great-grandparent"][gen];
+  const st=p[5]&&STORIES.find(s=>s.id===p[5]);
+  panel.innerHTML=`<div>${l?`<span class="chip" style="background:${LINES[l].c}">${esc(LINES[l].n)}</span>`:''}<span style="color:#c9ced5;font-size:13px">${rel}</span></div>
+  <h3>${esc(name)}${p[4]?'<span class="prob">PROBABLE</span>':''}</h3><div class="dates">${esc(p[2]||'')}</div>
+  <p>${esc(p[3]&&p[3].trim()?p[3]:'No more is known yet.')}</p>
+  ${st?`<a class="btn" href="#${st.id}">Read: ${esc(st.t)}</a>`:''}${l?`<a class="btn ghost" href="${LINES[l].book}" target="_blank" rel="noopener">Line book</a>`:''}`;
+  document.querySelectorAll('#fan path').forEach(e=>e.classList.toggle('sel',+e.dataset.a===a));
+}
+
+/* ---------- fan chart ---------- */
+const svg=document.getElementById('fan');
+const W=[0,.12,.11,.11,.16,.2,.26]; // ring widths (fractions of radius incl centre)
+function drawFan(){
+  const S=svg.clientWidth||600;svg.setAttribute('viewBox',`0 0 ${S} ${S}`);
+  const R=S/2-2,cx=S/2,cy=S/2;const rr=[0];let acc=0;for(let g=0;g<7;g++){acc+=(g===0?.12:W[g]);rr.push(acc*R/(W.reduce((a,b)=>a+b,0)+.12))}
+  // rr[g]=inner radius of gen g ring (g>=1); rr[1]=centre radius
+  const rad=d=>d*Math.PI/180;
+  const pt=(r,a)=>[cx+r*Math.cos(rad(a)),cy+r*Math.sin(rad(a))];
+  let out='';
+  const fs=Math.max(8,R/36);
+  // centre
+  out+=`<path data-a="1" tabindex="0" role="button" aria-label="Paul Matthews" d="M${cx-rr[1]},${cy}a${rr[1]},${rr[1]} 0 1,0 ${2*rr[1]},0a${rr[1]},${rr[1]} 0 1,0 ${-2*rr[1]},0" fill="#3b434d"/>`;
+  let txt=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="${fs*1.25}" font-weight="600">Paul</text><text x="${cx}" y="${cy+fs*1.2}" text-anchor="middle" font-size="${fs}" fill="#c9ced5" style="fill:#c9ced5">Matthews</text>`;
+  for(let g=1;g<=6;g++){
+    const n=1<<g,span=360/n,r0=rr[g],r1=rr[g+1];
+    for(let i=0;i<n;i++){
+      const a=n+i,p=byA[a],l=lineOf(a);
+      const a0=90+i*span,a1=a0+span; // start at bottom, clockwise: left half = father
+      const [x0,y0]=pt(r1,a0),[x1,y1]=pt(r1,a1),[x2,y2]=pt(r0,a1),[x3,y3]=pt(r0,a0);
+      const known=p&&p[1];
+      let fill=l?LINES[l].c:'#4a535e';
+      const op=known?(1-(g-2)*.1):1;
+      const d=`M${x0},${y0}A${r1},${r1} 0 0,1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0,0 ${x3},${y3}Z`;
+      const style=known?`fill:${fill};fill-opacity:${Math.min(1,op)}`:`fill:#262c33`;
+      out+=`<path data-a="${a}" tabindex="${known?0:-1}" role="button" aria-label="${esc(known?p[1]:'Unknown ancestor')}" d="${d}" style="${style}${p&&p[4]?';stroke:#f0c9a8;stroke-dasharray:4 3;stroke-width:1.5':''}"/>`;
+      // label
+      const mid=(a0+a1)/2,rm=(r0+r1)/2;
+      let label=known?p[1]:'?';
+      if(g>=4){
+        // radial text
+        let ang=mid;const flip=ang>90&&ang<270;const [tx,ty]=pt(rm,mid);
+        const rot=flip?ang+180:ang;
+        const max=(r1-r0)-6;const f=g===6?fs*.86:fs*.92;
+        const parts=label.replace(/,.*$/,'').split(' ');
+        const first=parts[0],last=parts.length>1?parts[parts.length-1]:'';
+        const lines=g===6?[label.replace(/,.*$/,'')]:[first,last].filter(Boolean);
+        const fit=(s)=>{const cap=Math.floor(max/(f*.56));return s.length>cap?s.slice(0,cap-1)+'…':s};
+        const arcw=rm*rad(span);const lh=f*1.05;
+        const useLines=lines.length>1&&arcw>lh*2.1?lines:[fit(lines.join(' '))];
+        useLines.forEach((s,k)=>{const off=(k-(useLines.length-1)/2)*lh;
+          txt+=`<text class="${known?'':'unk'}" transform="translate(${tx},${ty}) rotate(${rot}) translate(0,${off})" text-anchor="middle" dominant-baseline="central" font-size="${f}">${esc(fit(s))}</text>`});
+      }else{
+        const [tx,ty]=pt(rm,mid);let rot=mid-90;if(mid>180&&mid<360){}const flip=(mid%360)<180&&(mid%360)>0;rot=flip?mid-90:mid+90;
+        const parts=label.replace(/,.*$/,'').split(' ');
+        const f=g===1?fs*1.15:fs;
+        const ls=[parts[0],parts.length>1?parts[parts.length-1]:''];
+        ls.filter(Boolean).forEach((s,k,arr)=>{const off=(k-(arr.length-1)/2)*f*1.15;
+          txt+=`<text transform="translate(${tx},${ty}) rotate(${rot}) translate(0,${off})" text-anchor="middle" dominant-baseline="central" font-size="${f}" font-weight="${g===1?600:400}">${esc(s)}</text>`});
+      }
+    }
+  }
+  svg.innerHTML=out+txt;
+  const sel=svg.dataset.sel;if(sel)svg.querySelector(`path[data-a="${sel}"]`)?.classList.add('sel');
+}
+svg.addEventListener('click',e=>{const t=e.target.closest('path');if(t&&byA[t.dataset.a]&&byA[t.dataset.a][1]){svg.dataset.sel=t.dataset.a;show(+t.dataset.a)}});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('path');if(t){e.preventDefault();svg.dataset.sel=t.dataset.a;show(+t.dataset.a)}}});
+const fanRO=new ResizeObserver(drawFan);fanRO.observe(svg);
+drawFan();svg.dataset.sel=8;show(8);
+
+/* ---------- stories ---------- */
+document.getElementById('storylist').innerHTML=STORIES.map((s,i)=>`<article class="story" id="${s.id}">
+<div class="pics">${s.img.map(([f,c])=>`<figure><button type="button" data-src="img/${f}" data-cap="${esc(c)}" aria-label="Enlarge: ${esc(c)}"><img src="img/${f}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+<div><div class="num">Story ${i+1} of 10 · ${esc(s.y)}</div><h3>${esc(s.t)}</h3>
+<div class="who"><span class="tag" style="background:${LINES[s.l].c}">${esc(LINES[s.l].n)}</span>${s.l2?`<span class="tag" style="background:${LINES[s.l2].c}">${esc(LINES[s.l2].n)}</span>`:''}${esc(s.who)}</div>
+${s.p.map(t=>`<p>${esc(t)}</p>`).join('')}
+<a href="${LINES[s.l].book}" target="_blank" rel="noopener">More in the ${esc(LINES[s.l].n)} book</a></div></article>`).join('');
+
+const dlg=document.getElementById('dlg');
+document.getElementById('storylist').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;document.getElementById('dlgimg').src=b.dataset.src;document.getElementById('dlgimg').alt=b.dataset.cap;document.getElementById('dlgcap').textContent=b.dataset.cap;try{dlg.showModal()}catch(err){}});
+document.getElementById('dlgclose').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- timeline ---------- */
+const on={a:1,b:1,c:1,d:1};
+const filt=document.getElementById('filters');
+filt.innerHTML=Object.entries(LINES).map(([k,L])=>`<button type="button" data-k="${k}" aria-pressed="true"><i class="sw" style="background:${L.c}"></i>${esc(L.n)}</button>`).join('');
+function drawTL(){
+  let last=0,h='';
+  TL.filter(e=>on[e[1]]).forEach(([y,l,t,s])=>{const c=Math.floor(y/100);if(c!==last){h+=`<li style="display:block"><span class="cent">${c+1}${c+1===21?'st':'th'} century</span></li>`;last=c}
+    h+=`<li><span class="yr">${y}</span><span class="dot" style="background:${LINES[l].c}"></span><span class="ev">${esc(t)}${s?`<a href="#${s}">story</a>`:''}</span></li>`});
+  document.getElementById('tl').innerHTML=h;
+}
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on[k]=on[k]?0:1;b.setAttribute('aria-pressed',on[k]?'true':'false');drawTL()});
+drawTL();
+addEventListener('claude:export',e=>e.detail.setRows('#tl',TL.map(([y,l,t])=>({Year:String(y),Line:LINES[l].n,Event:t}))));
+
+/* ---------- abroad ---------- */
+document.getElementById('abroad').innerHTML=ABROAD.map(([n,y,t,l])=>`<div style="border-left:5px solid ${LINES[l].c}"><b>${esc(n)}</b><span style="color:var(--mute)">${esc(y)}</span><br>${esc(t)}</div>`).join('');
+
+/* ---------- maps ---------- */
+const info=document.getElementById('placeinfo');
+const DEVON=new Set(['torbay','dartmouth','crediton','belstone','exeter','plymouth','littlehempston','highweek','marldon']);
+const NORTH=new Set(['leeds','huddersfield','osmotherley','middleham','masham','easingwold','york','selby','scarborough','grimsby','wakefield','failsworth','heywood','wigan','rishworth']);
+const LAB={uk:{london:[8,-6,'start'],roscommon:[8,4,'start'],banham:[-8,-8,'end'],torbay:[10,4,'start'],leeds:[12,4,'start']},
+ north:{leeds:[8,-8,'start'],wakefield:[8,14,'start'],huddersfield:[4,18,'start'],rishworth:[-8,-8,'end'],heywood:[-8,-8,'end'],failsworth:[8,14,'start'],wigan:[6,18,'start'],york:[8,4,'start'],selby:[8,14,'start'],easingwold:[8,4,'start'],masham:[8,-6,'start'],middleham:[-8,4,'end'],osmotherley:[8,4,'start'],scarborough:[-8,-8,'end'],grimsby:[-8,16,'end']},
+ devon:{torbay:[10,4,'start'],dartmouth:[10,6,'start'],crediton:[10,4,'start'],belstone:[-10,4,'end'],exeter:[10,4,'start'],plymouth:[10,4,'start'],littlehempston:[-10,10,'end'],highweek:[-10,-6,'end'],marldon:[0,-12,'middle']}};
+let M;
+function pinClick(id){
+  const i=M.places.findIndex(p=>p.id===id);const p=M.places[i];
+  info.innerHTML=`<span class="tag" style="background:${LINES[p.l].c}">${esc(LINES[p.l].n)}</span><b style="font-family:Newsreader,Georgia,serif;font-size:21px">${esc(p.n)}</b> <span style="color:var(--mute)">${esc(p.y)}</span><p style="margin:.4em 0 0">${esc(p.t)}</p>`;
+  document.querySelectorAll('.pin').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+}
+function drawMap(el,key,only){
+  const m=M[key];let h=`<path class="land" d="${m.d}"/>`;let lab='';
+  M.places.forEach((p,i)=>{
+    if(key==='uk'&&DEVON.has(p.id)&&p.id!=='torbay')return;
+    if(key==='devon'&&!DEVON.has(p.id))return;
+    if(key==='north'&&!NORTH.has(p.id))return;
+    const [x,y]=m.pts[i];
+    let nm=p.n.replace(/,.*$/,'').replace(/ \(.*\)/,'');
+    if(key==='uk'){if(p.id==='torbay')nm='Devon (see close-up)';else if(p.id==='leeds')nm='The north (close-up)';else if(p.id==='london')nm='London';else if(!LAB.uk[p.id])nm='';}
+    h+=`<circle class="pin" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}" cx="${x}" cy="${y}" r="${key==='uk'?(p.id==='torbay'?9:6):7}" fill="${LINES[p.l].c}"/>`;
+    const L=(LAB[key][p.id])||[9,4,'start'];
+    if(nm)lab+=`<text class="plab" x="${x+L[0]}" y="${y+L[1]}" text-anchor="${L[2]}">${esc(nm)}</text>`;
+  });
+  el.innerHTML=h+lab;
+  el.addEventListener('click',e=>{const c=e.target.closest('.pin');if(c)pinClick(c.dataset.id)});
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.pin');if(c){e.preventDefault();pinClick(c.dataset.id)}}});
+}
+fetch('map.json').then(r=>r.json()).then(j=>{M=j;drawMap(document.getElementById('mapuk'),'uk');drawMap(document.getElementById('mapdv'),'devon');drawMap(document.getElementById('mapno'),'north')}).catch(()=>{info.textContent='The map could not load.'});
+}
+</script>
+<p style="text-align:center;margin:2rem"><a href="../index.html">← Back to the family history site</a></p></body>
+</html>
