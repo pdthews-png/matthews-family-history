@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Help with the research · The Matthews Family History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="../index.html">The Matthews Family History</a><nav><a href="../index.html">Home</a><a href="../history/index.html">Illustrated history</a><a href="../stories/index.html">Stories</a><a href="../people/index.html">Everyone</a><a href="../records/index.html">Photos &amp; records</a><a href="../research/index.html">Help with research</a><a href="../download/index.html">Download</a></nav></div></header>
+<main>
+<h1>Help with the research</h1>
+<p>Everything we know is on this site, but some answers are only on paper: certificates to buy, and archives to visit in person. Each job below says what it would tell us and how much it would help, from ★ (nice to know) to ★★★★★ (would settle a big question in the direct line). If you take one on, please tell Paul so nobody doubles up, and send him a photo of what you find.</p>
+<div class="filters">
+<label>Line <select id="fl"><option value="">All four lines</option><option value="a">Matthews and Coombe</option><option value="b">Hudson and Bearne</option><option value="c">Nelson and Sellers</option><option value="d">Kennedy and Thursnon</option></select></label>
+<label>Where <select id="fp"><option value="">Anywhere</option><option>Chichester, West Sussex Record Office</option><option>Cory Library, Rhodes University (by email)</option><option>Dolgellau, Gwynedd Archives</option><option>Exeter, Devon Heritage Centre</option><option>Family</option><option>GRO (order online)</option><option>Grimsby, North East Lincolnshire Archives</option><option>Kew, The National Archives</option><option>Leeds, West Yorkshire Archive Service</option><option>London Archives (LMA)</option><option>MOD Navy Command (by post)</option><option>Manchester Archives</option><option>Maritime History Archive, Newfoundland (by email)</option><option>NZ Defence Force Personnel Archives (by email)</option><option>National Library of Ireland (online)</option><option>National Trust, Castle Drogo</option><option>Northallerton, North Yorkshire Record Office</option><option>Oldham Local Studies</option><option>Overseas archive (by email)</option><option>Paignton Library</option><option>Probate service (order online)</option><option>Reading, Berkshire Record Office</option><option>Scarborough Library</option><option>Torquay Library</option><option>Wakefield, West Yorkshire Archive Service</option><option>Westminster Archives</option><option>York, Borthwick Institute</option></select></label>
+<label>Type <select id="fk"><option value="">Any kind</option><option>Ask the family</option><option>Buy a certificate</option><option>Free online</option><option>Order a copy</option><option>Visit an archive</option></select></label>
+<label>At least <select id="fs"><option value="1">★</option><option value="2">★★</option><option value="3">★★★</option><option value="4">★★★★</option><option value="5">★★★★★</option></select></label>
+<label>Sort by <select id="so"><option value="s">How much it would help</option><option value="pl">Place</option><option value="l">Family line</option><option value="p">Person</option></select></label>
+</div>
+<input class="search" id="q" type="search" placeholder="Search, e.g. “Stabb”, “will”, “1784”">
+<p class="small mute" id="count"></p>
+<div class="scroll"><table class="tasks"><thead><tr><th>Help</th><th>Record and why it matters</th><th>Person</th><th>Where</th><th>Cost</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="small mute" style="margin-top:1.5rem">Tips: <strong>GRO</strong> certificates are ordered at gro.gov.uk (a PDF is cheaper than a paper copy where offered). Wills since 1858 are ordered at gov.uk/search-will-probate. The National Archives at Kew and county record offices are free to visit with a reader’s ticket; book ahead and take a camera. Many record offices will also copy a document by post for a fee.</p>
+<script>
+const LN={"a": "Matthews and Coombe", "b": "Hudson and Bearne", "c": "Nelson and Sellers", "d": "Kennedy and Thursnon"},LC={"a": "#2c62b4", "b": "#b5462e", "c": "#14857c", "d": "#7d4290"};
+let R=[];fetch('tasks.json').then(r=>r.json()).then(j=>{R=j;go()});
+const $=i=>document.getElementById(i);['fl','fp','fk','fs','so','q'].forEach(i=>$(i).addEventListener('input',go));
+const h=new URLSearchParams(location.hash.slice(1));if(h.get('place'))$('fp').value=h.get('place');if(h.get('line'))$('fl').value=h.get('line');
+function e(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function go(){const l=$('fl').value,p=$('fp').value,k=$('fk').value,m=+$('fs').value,so=$('so').value,t=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+let f=R.filter(r=>(!l||r.l==l)&&(!p||r.pl==p)&&(!k||r.k==k)&&r.s>=m&&t.every(w=>(r.t+' '+r.w+' '+r.p+' '+r.pl).toLowerCase().includes(w)));
+f.sort((a,b)=>so=='s'?b.s-a.s||a.pl.localeCompare(b.pl):(a[so]||'').localeCompare(b[so]||'')||b.s-a.s);
+$('count').textContent=f.length+' of '+R.length+' research jobs';
+$('tb').innerHTML=f.map(r=>`<tr><td class="stars" title="${r.s} out of 5">${'★'.repeat(r.s)}<span class="mute">${'☆'.repeat(5-r.s)}</span></td><td><strong>${e(r.t)}</strong><br><span class="small">${e(r.w)}</span>${r.st!='Open'?`<br><span class="pill">${e(r.st)}</span>`:''}</td><td>${r.id?`<a href="../people/${r.id}.html">${e(r.p)}</a>`:e(r.p)}<br><span class="small" style="color:${LC[r.l]}">${e(LN[r.l]||'')}</span></td><td>${e(r.pl)}<br><span class="small mute">${e(r.k)}</span></td><td class="small">${e(r.c)}</td></tr>`).join('')}
+</script>
+</main>
+<footer>The Matthews Family History · compiled by Paul Matthews · people still living are shown by name only</footer>
+</body></html>

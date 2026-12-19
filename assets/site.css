@@ -27,6 +27,7 @@ th{font-weight:600;color:var(--mute);font-size:.82rem;text-transform:uppercase;l
 .fam h4{margin:.2rem 0;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
 .fam ul{margin:0;padding-left:1.1rem}
 .story p{margin:.7em 0}
+.tasks td{font-size:.9rem}.tasks .stars{white-space:nowrap;color:#c58a00}.scroll{overflow-x:auto}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.8rem}
 .gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .gallery img{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}
